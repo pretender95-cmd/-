@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CityFolder | Елітна реклама та безкоштовні папки</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-green: #0d2319;
+            --deep-blue: #0a192f;
+            --bordeaux: #4a0404;
+            --gold: #c5a059;
+            --white: #ffffff;
+            --text-gray: #e0e0e0;
+            --transition: all 0.3s ease;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { font-family: 'Montserrat', sans-serif; background-color: #f8f9fa; color: #333; width: 100%; }
+        .main-wrapper { overflow-x: hidden; width: 100%; position: relative; z-index: 1; }
+
+        /* HEADER */
+        header {
+            background: var(--dark-green); padding: 15px 5%; display: flex;
+            justify-content: space-between; align-items: center; position: sticky;
+            top: 0; z-index: 9999; border-bottom: 2px solid var(--gold);
+        }
+        .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; position: relative; z-index: 10; }
+        .logo svg { width: 30px; height: 30px; stroke: var(--gold); fill: none; stroke-width: 2; }
+        .logo span { color: var(--white); font-weight: 800; font-size: 24px; text-transform: uppercase; }
+
+        /* LANG SWITCHER */
+        .lang-switch { position: relative; z-index: 10002; display: flex; gap: 5px; }
+        .lang-switch button {
+            background: transparent; border: 1px solid var(--gold); color: var(--gold);
+            padding: 8px 15px; cursor: pointer; border-radius: 4px; font-weight: 600;
+            touch-action: manipulation; transition: 0.2s;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .lang-switch button.active { background: var(--gold); color: var(--dark-green); }
+
+        /* TABS */
+        .tabs-container {
+            display: flex; justify-content: center; background: var(--dark-green);
+            padding: 20px; gap: 15px; position: relative; z-index: 10001;
+        }
+        .tab-btn {
+            padding: 15px 35px; border: 2px solid var(--gold); background: transparent; color: var(--gold);
+            font-weight: 800; cursor: pointer; border-radius: 50px; transition: all 0.4s;
+            text-transform: uppercase; font-size: 0.9rem; letter-spacing: 1px;
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+        }
+        .tab-btn.active { background: var(--gold); color: var(--dark-green); box-shadow: 0 0 15px rgba(197,160,89,0.5); }
+
+        /* HERO */
+        .hero {
+            position: relative; padding: 100px 5%; text-align: center; color: var(--white);
+            min-height: 500px;
+            min-height: 100vh;
+            min-height: -webkit-fill-available;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            overflow: hidden; background: #000;
+        }
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover;
+            background-position: center; background-repeat: no-repeat; background-attachment: scroll;
+            object-fit: cover; z-index: 1; opacity: 0.4; pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 2; max-width: 900px; }
+        .hero h1 { font-family: 'Playfair Display', serif; font-size: 3.2rem; margin-bottom: 25px; line-height: 1.2; }
+        .hero p { font-size: 1.3rem; line-height: 1.6; color: var(--text-gray); }
+
+        /* SOCIALS */
+        .social-sidebar {
+            position: fixed; right: 20px; top: 50%; transform: translateY(-50%);
+            display: flex; flex-direction: column; gap: 15px; z-index: 10000;
+        }
+        .social-sidebar a {
+            display: flex; align-items: center; gap: 10px; padding: 10px 15px;
+            background: var(--dark-green); border-radius: 50px; border: 2px solid var(--gold);
+            transition: var(--transition); text-decoration: none; color: white; font-weight: 600; font-size: 14px;
+            touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+        }
+        .social-sidebar a:hover { background: var(--gold); transform: scale(1.08); }
+        .social-sidebar svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+        /* CONTENT */
+        .content-section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; font-family: 'Playfair Display', serif; font-size: 2.6rem; margin-bottom: 50px; color: var(--dark-green); }
+        .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card {
+            background: white; padding: 40px; border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); border-left: 5px solid var(--gold);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { color: var(--bordeaux); margin-bottom: 15px; font-size: 1.4rem; }
+
+        /* FOLDER VISUAL */
+        .folder-visual { display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; margin: 40px 0; padding: 40px; background: #e9ecef; border-radius: 20px; }
+        .page-spread { display: flex; background: var(--deep-blue); width: 560px; height: 380px; padding: 15px; gap: 10px; border-radius: 5px; box-shadow: 15px 15px 40px rgba(0,0,0,0.2); }
+        .page-back { background: var(--deep-blue); width: 270px; height: 380px; padding: 15px; border-radius: 5px; display: flex; flex-direction: column; gap: 10px; box-shadow: 10px 10px 30px rgba(0,0,0,0.2); }
+        .ad-spot { background: rgba(255,255,255,0.95); border: 2px dashed var(--gold); border-radius: 4px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--deep-blue); font-weight: 800; text-align: center; font-size: 0.8rem; transition: var(--transition); touch-action: manipulation; }
+        .ad-spot:hover { background: var(--gold); color: white; transform: translateY(-8px) scale(1.05); border-style: solid; box-shadow: 0 15px 30px rgba(197,160,89,0.4); }
+        .ad-spot.selected { background: var(--bordeaux); color: white; border-style: solid; transform: scale(1.05); }
+        .booking-form { background: var(--white); padding: 50px; border-radius: 20px; box-shadow: 0 25px 60px rgba(0,0,0,0.1); border-top: 6px solid var(--bordeaux); margin-top: 50px; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        input, select { padding: 16px; border: 1px solid #ddd; border-radius: 10px; font-size: 1rem; width: 100%; background: white; -webkit-appearance: none; appearance: none; }
+        .price-display { background: var(--deep-blue); color: var(--gold); padding: 30px; text-align: center; border-radius: 12px; font-size: 2.5rem; font-weight: 800; margin: 30px 0; border: 1px solid var(--gold); }
+        .submit-btn { background: var(--bordeaux); color: white; padding: 22px; border: none; border-radius: 10px; font-weight: 800; cursor: pointer; width: 100%; text-transform: uppercase; font-size: 1.1rem; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 20000; }
+        .modal-box { background: white; padding: 40px; border-radius: 20px; text-align: center; width: 90%; max-width: 400px; }
+        @media (max-width: 768px) {
+            body { padding-bottom: 80px; }
+            header { padding: 15px 5%; }
+            .logo span { font-size: 20px; }
+            .tabs-container { flex-direction: column; padding: 15px; gap: 10px; }
+            .tab-btn { width: 100%; padding: 15px; font-size: 0.95rem; }
+            .hero { padding: 60px 5%; min-height: 400px; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1.1rem; }
+            .content-section { padding: 40px 5%; }
+            .section-title { font-size: 1.8rem; margin-bottom: 30px; }
+            .feature-grid { grid-template-columns: 1fr; gap: 20px; }
+            .card { padding: 25px; }
+            .card h3 { font-size: 1.2rem; }
+            .folder-visual { padding: 20px 10px; gap: 20px; }
+            .page-spread { width: 100%; height: auto; flex-direction: column; padding: 10px; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); }
+            .page-spread > div { flex-direction: column !important; gap: 10px; width: 100% !important; }
+            .page-back { width: 100%; height: auto; padding: 10px; box-shadow: 5px 5px 15px rgba(0,0,0,0.1); }
+            .ad-spot { min-height: 70px; width: 100% !important; align-self: center !important; flex: none !important; margin-bottom: 5px; }
+            .booking-form { padding: 30px 20px; margin-top: 30px; }
+            .form-grid { grid-template-columns: 1fr; }
+            #spotInput { grid-column: span 1; }
+            .price-display { font-size: 2rem; padding: 20px; }
+            .submit-btn { padding: 18px; font-size: 1rem; }
+            .social-sidebar {
+                top: auto; bottom: 0; right: 0; left: 0; flex-direction: row;
+                width: 100%; justify-content: space-evenly; transform: none; gap: 0;
+                background: var(--dark-green); border-top: 2px solid var(--gold);
+                padding-top: 15px; padding-bottom: env(safe-area-inset-bottom, 15px);
+                z-index: 10000;
+            }
+            .social-sidebar a { border: none; padding: 5px 20px; background: transparent; border-radius: 0; }
+            .social-sidebar a span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <a href="#" class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" xmlns="http://www.w3.org/2000/svg"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        <span>CityFolder</span>
+    </a>
+    <div class="lang-switch">
+        <button type="button" id="btn-ua" class="active">UA</button>
+        <button type="button" id="btn-ru">RU</button>
+    </div>
+</header>
+
+<div class="social-sidebar">
+    <a href="https://www.instagram.com" target="_blank" title="Instagram">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm5 5a5 5 0 110 10 5 5 0 010-10zm6.5-.9a1.2 1.2 0 110 2.4 1.2 1.2 0 010-2.4z"/></svg>
+        <span>Instagram</span>
+    </a>
+    <a href="https://www.viber.com" target="_blank" title="Viber">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M12 2C6.5 2 2 5.9 2 10.5c0 2.6 1.4 5 3.7 6.7L5 22l4.5-2.3c.8.1 1.6.2 2.5.2 5.5 0 10-3.9 10-8.5S17.5 2 12 2z"/></svg>
+        <span>Viber</span>
+    </a>
+    <a href="https://t.me" target="_blank" title="Telegram">
+        <svg viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg"><path d="M22 3L2 10l6 2 2 6 12-15z"/></svg>
+        <span>Telegram</span>
+    </a>
+</div>
+
+<div class="tabs-container">
+    <button type="button" class="tab-btn active" id="tab-notary" data-tr="tab-notary">Для нотаріусів</button>
+    <button type="button" class="tab-btn" id="tab-ads" data-tr="tab-ads">Для рекламодавців</button>
+</div>
+
+<div class="main-wrapper">
+    <div id="mode-notary">
+        <section class="hero">
+            <div class="hero-bg" style="background-image: url('https://images.unsplash.com/photo-1589829545856-d10d557cf95f?q=80&w=1920');"></div>
+            <div class="hero-content">
+                <h1 data-tr="n-hero-h1">Ексклюзивне забезпечення Вашої канцелярії</h1>
+                <p data-tr="n-hero-p">Отримуйте преміальні брендовані папки безкоштовно.</p>
+            </div>
+        </section>
+        <div class="content-section">
+            <h2 class="section-title" data-tr="n-title-benefits">Переваги для Вашого кабінету</h2>
+            <div class="feature-grid">
+                <div class="card"><h3 data-tr="n-b1-t">0 грн інвестицій</h3><p data-tr="n-b1-p">Повністю безкоштовне постачання канцелярії.</p></div>
+                <div class="card"><h3 data-tr="n-b2-t">Статус та естетика</h3><p data-tr="n-b2-p">Папки підкреслюють преміальність Ваших послуг.</p></div>
+                <div class="card"><h3 data-tr="n-b3-t">Лояльність клієнтів</h3><p data-tr="n-b3-p">Клієнти цінують турботу про збереження документів.</p></div>
+                <div class="card"><h3 data-tr="n-b4-t">Порядок у документах</h3><p data-tr="n-b4-p">Надійне зберігання захищає папери від пошкоджень.</p></div>
+                <div class="card"><h3 data-tr="n-b5-t">Довготривалий контакт</h3><p data-tr="n-b5-p">Ваші контакти на папці стають «візитівкою» клієнта.</p></div>
+                <div class="card"><h3 data-tr="n-b6-t">Екологічність</h3><p data-tr="n-b6-p">Висока якість матеріалів, які приємно тримати.</p></div>
+            </div>
+
+            <div class="booking-form">
+                <form id="formNotary">
+                    <div class="form-grid">
+                        <input type="text" name="name" data-placeholder="n-ph-name" placeholder="ПІБ Нотаріуса" required>
+                        <input type="tel" name="phone" placeholder="Телефон" required>
+                        <input type="text" name="address" data-placeholder="n-ph-address" placeholder="Адреса кабінету" required>
+                        <select  name="quantity" id="quantity"><option value="100">100 шт/міс</option><option value="250">250 шт/міс</option></select>
+                    </div>
+                    <input type="hidden" name="type" value="Нотариус">
+                    <button type="submit" class="submit-btn" style="margin-top:30px;" data-tr="n-btn">Подати заявку</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="mode-ads" style="display:none;">
+        <section class="hero">
+            <img src="hero-ads.jpg" alt="" class="hero-bg">
+            <div class="hero-content">
+                <h1 data-tr="a-hero-h1">Реклама, яку неможливо проігнорувати</h1>
+                <p data-tr="a-hero-p">Ваш бренд у руках клієнта в момент найвищої довіри.</p>
+            </div>
+        </section>
+
+        <div class="content-section">
+            <h2 class="section-title" data-tr="a-title-benefits">Переваги для Вашого бізнесу</h2>
+            <div class="feature-grid">
+                <div class="card"><h3 data-tr="a-b1-t">Цільова аудиторія</h3><p data-tr="a-b1-p">Контакт з тими, хто купує нерухомість.</p></div>
+                <div class="card"><h3 data-tr="a-b2-t">Ефект поради</h3><p data-tr="a-b2-p">Сприймається як рекомендація нотаріуса.</p></div>
+                <div class="card"><h3 data-tr="a-b3-t">Довговічність</h3><p data-tr="a-b3-p">Зберігаються в архівах по 5-10 років.</p></div>
+                <div class="card"><h3 data-tr="a-b4-t">Монополія</h3><p data-tr="a-b4-p">Лише одна компанія Вашої ніші на тираж.</p></div>
+                <div class="card"><h3 data-tr="a-b5-t">Контакт 24/7</h3><p data-tr="a-b5-p">Логотип видно кожного разу при роботі з паперами.</p></div>
+                <div class="card"><h3 data-tr="a-b6-t">Гео-таргетинг</h3><p data-tr="a-b6-p">Вибирайте конкретні райони для охоплення.</p></div>
+            </div>
+
+            <h2 class="section-title" style="margin-top:60px;" data-tr="a-title-map">Оберіть місце на папці</h2>
+            <div class="folder-visual">
+                <div class="page-spread">
+                    <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+                        <div class="ad-spot" id="A1" data-base="3500" style="flex:1.5;">A1 (Top)</div>
+                        <div class="ad-spot" id="A2" data-base="2500" style="flex:1;">A2</div>
+                        <div class="ad-spot" id="A3" data-base="2500" style="flex:1;">A3</div>
+                    </div>
+                    <div style="flex:1; display:flex; flex-direction:column; gap:10px;">
+                        <div class="ad-spot" id="B1" data-base="5500" style="flex:3;">B1 (PRIME VIP)</div>
+                        <div class="ad-spot" id="B2" data-base="2500" style="flex:1; width:70%; align-self:flex-end;">B2</div>
+                    </div>
+                </div>
+                <div class="page-back">
+                    <div class="ad-spot" id="C1" data-base="4000" style="flex:3;">C1 (Back Cover)</div>
+                    <div class="ad-spot" id="C2" data-base="2500" style="flex:1;">C2</div>
+                </div>
+            </div>
+
+            <div class="booking-form">
+                <form id="formAds">
+                    <div class="form-grid">
+                        <input type="text" name="name" data-placeholder="a-ph-name" placeholder="Назва компанії" required>
+                        <input type="tel" name="phone" placeholder="Телефон" required>
+                        <input type="text" name="business" data-placeholder="a-ph-biz" placeholder="Сфера діяльності" required>
+                        
+                        <select name="district" required>
+                            <option value="" disabled selected data-tr="a-dist-title">Оберіть район Львова</option>
+                            <option value="Галицький" data-tr="d-1">Галицький</option>
+                            <option value="Франківський" data-tr="d-2">Франківський</option>
+                            <option value="Шевченківський" data-tr="d-3">Шевченківський</option>
+                            <option value="Личаківський" data-tr="d-4">Личаківський</option>
+                            <option value="Сихівський" data-tr="d-5">Сихівський</option>
+                            <option value="Залізничний" data-tr="d-6">Залізничний</option>
+                        </select>
+
+                        <select  name="quantity" id="quantity">
+                            <option value="100">Тираж: 100 шт</option>
+                            <option value="500">Тираж: 500 шт (-10%)</option>
+                            <option value="1000">Тираж: 1000 шт (-20%)</option>
+                        </select>
+                        <input type="text" id="spotInput" name="spot" readonly placeholder="Оберіть місце на макеті 👆" style="grid-column: span 1; text-align: center; color: var(--bordeaux); font-weight: 800;">
+                    </div>
+                    <div class="price-display" id="totalPrice">₴ 0</div>
+                    <input type="hidden" name="type" value="Рекламодатель">
+                    <button type="submit" class="submit-btn" data-tr="a-btn">Забронювати ексклюзив</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal-overlay" id="successModal">
+    <div class="modal-box">
+        <h2 style="margin-bottom:15px; color:var(--dark-green);">Дякуємо!</h2>
+        <p>Ваша заявка успішно надіслана.</p>
+        <button type="button" id="closeModalBtn" class="submit-btn" style="padding:15px 40px; margin-top: 20px;">OK</button>
+    </div>
+</div>
+
+<script>
+// Твоя ссылка на Google Таблицу (скрипт)
+const webAppUrl = 'https://script.google.com/macros/s/AKfycbwZvfPq7WPDG0WhIeU-mcA6YZScReGc2yoreCkaqZs8rB9XTNGYcuWoj_WChyaUOCLD9w/exec';
+
+function initSite(){
+
+    const tabNotary = document.getElementById("tab-notary");
+    const tabAds = document.getElementById("tab-ads");
+
+    const modeNotary = document.getElementById("mode-notary");
+    const modeAds = document.getElementById("mode-ads");
+
+    tabNotary.addEventListener("click", function(){
+        tabNotary.classList.add("active");
+        tabAds.classList.remove("active");
+        modeNotary.style.display="block";
+        modeAds.style.display="none";
+    });
+
+    tabAds.addEventListener("click", function(){
+        tabAds.classList.add("active");
+        tabNotary.classList.remove("active");
+        modeAds.style.display="block";
+        modeNotary.style.display="none";
+    });
+
+    tabNotary.addEventListener("touchstart", function(e){
+        e.preventDefault();
+        tabNotary.classList.add("active");
+        tabAds.classList.remove("active");
+        modeNotary.style.display="block";
+        modeAds.style.display="none";
+    });
+    tabAds.addEventListener("touchstart", function(e){
+        e.preventDefault();
+        tabAds.classList.add("active");
+        tabNotary.classList.remove("active");
+        modeAds.style.display="block";
+        modeNotary.style.display="none";
+    });
+
+    const spots = document.querySelectorAll(".ad-spot");
+    const inputSpot = document.getElementById("spotInput");
+    const priceBox = document.getElementById("totalPrice");
+    const quantity = document.getElementById("quantity");
+
+    let selectedSpot = null;
+
+    spots.forEach(spot => {
+        spot.addEventListener("click", function(){
+            spots.forEach(s => s.classList.remove("selected"));
+            spot.classList.add("selected");
+            selectedSpot = spot;
+            inputSpot.value = spot.id;
+            calcPrice();
+        });
+    });
+
+    function calcPrice(){
+        if(!selectedSpot) return;
+        let base = parseInt(selectedSpot.dataset.base);
+        let qty = parseInt(quantity.value);
+        let price = base;
+        if(qty == 500) price = base * 0.9;
+        if(qty == 1000) price = base * 0.8;
+        priceBox.innerText = "₴ " + Math.round(price);
+    }
+
+    if(quantity){
+        quantity.addEventListener("change", calcPrice);
+    }
+
+    // Language switcher setup
+    const btnUa = document.getElementById("btn-ua");
+    const btnRu = document.getElementById("btn-ru");
+    
+    // КРОК 1: Добавлены переводы для вкладок tab-notary и tab-ads
+    const translations = { 
+        "ua": {
+            "tab-notary": "Для нотаріусів",
+            "tab-ads": "Для рекламодавців",
+            "n-hero-h1": "Ексклюзивне забезпечення Вашої канцелярії",
+            "n-hero-p": "Отримуйте преміальні брендовані папки безкоштовно.",
+            "n-title-benefits": "Переваги для Вашого кабінету",
+            "n-b1-t": "0 грн інвестицій",
+            "n-b1-p": "Повністю безкоштовне постачання канцелярії.",
+            "n-b2-t": "Статус та естетика",
+            "n-b2-p": "Папки підкреслюють преміальність Ваших послуг.",
+            "n-b3-t": "Лояльність клієнтів",
+            "n-b3-p": "Клієнти цінують турботу про збереження документів.",
+            "n-b4-t": "Порядок у документах",
+            "n-b4-p": "Надійне зберігання захищає папери від пошкоджень.",
+            "n-b5-t": "Довготривалий контакт",
+            "n-b5-p": "Ваші контакти на папці стають «візитівкою» клієнта.",
+            "n-b6-t": "Екологічність",
+            "n-b6-p": "Висока якість матеріалів, які приємно тримати.",
+            "n-ph-name": "ПІБ Нотаріуса",
+            "n-ph-address": "Адреса кабінету",
+            "n-btn": "Подати заявку",
+            "a-hero-h1": "Реклама, яку неможливо проігнорувати",
+            "a-hero-p": "Ваш бренд у руках клієнта в момент найвищої довіри.",
+            "a-title-benefits": "Переваги для Вашого бізнесу",
+            "a-b1-t": "Цільова аудиторія",
+            "a-b1-p": "Контакт з тими, хто купують нерухомість.",
+            "a-b2-t": "Ефект поради",
+            "a-b2-p": "Сприймається як рекомендація нотаріуса.",
+            "a-b3-t": "Довговічність",
+            "a-b3-p": "Зберігаються в архівах по 5-10 років.",
+            "a-b4-t": "Монополія",
+            "a-b4-p": "Лише одна компанія Вашої ніші на тираж.",
+            "a-b5-t": "Контакт 24/7",
+            "a-b5-p": "Логотип видно кожного разу при роботі з паперами.",
+            "a-b6-t": "Гео-таргетинг",
+            "a-b6-p": "Вибирайте конкретні райони для охоплення.",
+            "a-title-map": "Оберіть місце на папці",
+            "a-ph-name": "Назва компанії",
+            "a-ph-biz": "Сфера діяльності",
+            "a-dist-title": "Оберіть район Львова",
+            "d-1": "Галицький",
+            "d-2": "Франківський",
+            "d-3": "Шевченківський",
+            "d-4": "Личаківський",
+            "d-5": "Сихівський",
+            "d-6": "Залізничний",
+            "a-btn": "Забронювати ексклюзив",
+            "title": "CityFolder | Елітна реклама та безкоштовні папки"
+        },
+        "ru": {
+            "tab-notary": "Для нотариусов",
+            "tab-ads": "Для рекламодателей",
+            "n-hero-h1": "Эксклюзивное обеспечение вашей канцелярии",
+            "n-hero-p": "Получайте премиальные брендированные папки бесплатно.",
+            "n-title-benefits": "Преимущества для вашего кабинета",
+            "n-b1-t": "0 грн инвестиций",
+            "n-b1-p": "Полностью бесплатное обеспечение канцелярии.",
+            "n-b2-t": "Статус и эстетика",
+            "n-b2-p": "Папки подчеркивают премиальность ваших услуг.",
+            "n-b3-t": "Лояльность клиентов",
+            "n-b3-p": "Клиенты ценят заботу о сохранности документов.",
+            "n-b4-t": "Порядок в документах",
+            "n-b4-p": "Надежное хранение защищает бумаги от повреждений.",
+            "n-b5-t": "Долговременный контакт",
+            "n-b5-p": "Ваши контакты на папке становятся «визиткой» клиента.",
+            "n-b6-t": "Экологичность",
+            "n-b6-p": "Высокое качество материалов, которые приятно держать.",
+            "n-ph-name": "ФИО нотариуса",
+            "n-ph-address": "Адрес нотариуса",
+            "n-btn": "Отправить заявку",
+            "a-hero-h1": "Реклама, которую невозможно проигнорировать",
+            "a-hero-p": "Ваш бренд в руках клиента в момент наивысшего доверия.",
+            "a-title-benefits": "Преимущества для вашего бизнеса",
+            "a-b1-t": "Целевая аудитория",
+            "a-b1-p": "Контакт с теми, кто покупает недвижимость.",
+            "a-b2-t": "Эффект порады",
+            "a-b2-p": "Воспринимается как рекомендация нотариуса.",
+            "a-b3-t": "Долговечность",
+            "a-b3-p": "Хранятся в архивах по 5-10 лет.",
+            "a-b4-t": "Монополия",
+            "a-b4-p": "Лишь одна компания вашей нищи на тираже.",
+            "a-b5-t": "Контакт 24/7",
+            "a-b5-p": "Логотип виден каждый раз при работе с бумагами.",
+            "a-b6-t": "Гео-таргетинг",
+            "a-b6-p": "Выбирайте конкретные районы для охвата.",
+            "a-title-map": "Выберите место на папке",
+            "a-ph-name": "Название компании",
+            "a-ph-biz": "Сфера деятельности",
+            "a-dist-title": "Выберите район Львова",
+            "d-1": "Галицкий",
+            "d-2": "Франковский",
+            "d-3": "Шевченковский",
+            "d-4": "Лычаковский",
+            "d-5": "Сыховский",
+            "d-6": "Железнодорожный",
+            "a-btn": "Забронировать эксклюзив",
+            "title": "CityFolder | Элитная реклама и бесплатные папки"
+        }
+    };
+
+    function setLanguage(lang) {
+        document.documentElement.lang = (lang == "ru") ? "ru" : "uk";
+        if (lang === "ru") { btnRu.classList.add("active"); btnUa.classList.remove("active"); }
+        else { btnUa.classList.add("active"); btnRu.classList.remove("active"); }
+        document.title = translations[lang].title;
+        document.querySelectorAll("[data-tr]").forEach(el => {
+            const key = el.getAttribute("data-tr");
+            if (translations[lang][key]) el.textContent = translations[lang][key];
+        });
+        document.querySelectorAll("[data-placeholder]").forEach(el => {
+            const key = el.getAttribute("data-placeholder");
+            if (translations[lang][key]) el.setAttribute("placeholder", translations[lang][key]);
+        });
+        document.querySelectorAll("option[data-tr]").forEach(option => {
+            const key = option.getAttribute("data-tr");
+            if (translations[lang][key]) {
+                option.textContent = translations[lang][key];
+                option.value = translations[lang][key];
+            }
+        });
+    }
+    btnUa.addEventListener("click", () => setLanguage("ua"));
+    btnRu.addEventListener("click", () => setLanguage("ru"));
+    btnUa.addEventListener("touchstart", () => setLanguage("ua"));
+    btnRu.addEventListener("touchstart", () => setLanguage("ru"));
+    // Initial language setup
+    setLanguage("ua");
+
+    const successModal = document.getElementById("successModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    closeModalBtn.addEventListener("click", function(){
+        successModal.style.display = "none";
+    });
+    successModal.addEventListener("click", function(e){
+        if(e.target === successModal) successModal.style.display = "none";
+    });
+
+    // Функция для обработки отправки формы
+    function submitForm(e) {
+        e.preventDefault();
+        const form = e.target;
+        const formData = new FormData(form);
+
+        // КРОК 2: Добавлен mode: 'no-cors' для обхода блокировок Google Apps Script
+        fetch(webAppUrl, {
+            method: 'POST',
+            mode: 'no-cors', 
+            body: formData
+        })
+        .then(() => {
+            // Поскольку включен no-cors, браузер не получит ответ от сервера, 
+            // поэтому мы просто показываем окно об успехе после выполнения запроса
+            successModal.style.display = 'flex';
+            form.reset();
+
+            // Если это форма рекламодателя, сбросим выбранные места
+            if(form.id === "formAds") {
+                spots.forEach(s => s.classList.remove("selected"));
+                selectedSpot = null;
+                priceBox.innerText = '₴ 0';
+                inputSpot.value = '';
+            }
+        })
+        .catch(error => console.error('Помилка!', error.message));
+    }
+
+    const formNotary = document.getElementById("formNotary");
+    const formAds = document.getElementById("formAds");
+
+    if(formNotary) formNotary.addEventListener("submit", submitForm);
+    if(formAds) formAds.addEventListener("submit", submitForm);
+}
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initSite);
+} else {
+    initSite();
+}
+</script>
+
+</body>
+</html>
